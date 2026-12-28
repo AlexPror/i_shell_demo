@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>CoverCAD · параметризация в SolidWorks</title>
+  <title>CoverCAD · модель оборудования в SolidWorks</title>
   <link rel="canonical" href="https://alexpror.github.io/i_shell_demo/" />
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -15,10 +15,11 @@
       <div class="wrap site-nav-inner">
         <a class="site-brand" href="#top">CoverCAD <span>Примитивы</span></a>
         <div class="site-nav-links">
+          <a href="#top">Задача</a>
+          <a href="#compare">Сравнение</a>
+          <a href="#example">Пример</a>
           <a href="#input">Замеры</a>
-          <a href="#done">Что сделано</a>
-          <a href="#presets">Пресеты</a>
-          <a href="#own">Свои пресеты</a>
+          <a href="#nodes">Узлы</a>
         </div>
       </div>
     </nav>
@@ -27,123 +28,168 @@
   <main id="top">
     <section class="hero">
       <div class="wrap">
-        <p class="eyebrow">Быстрая параметризация оборудования</p>
-        <h1>Модель в SolidWorks по полевым замерам</h1>
-        <p class="lead">Замерщик присылает видео и таблицу формы Флагмана. Проектировщик вводит диаметр или длину окружности, ставит патрубок, гиб и фланец по координатам и сразу получает модель. Готовую сборку можно сохранить папкой и взять в следующий проект.</p>
-        <div class="hero-stats">
-          <div class="stat">
-            <span>Исходные данные</span>
-            <strong>Видео и таблица замера</strong>
-          </div>
-          <div class="stat">
-            <span>Ввод размера</span>
-            <strong>Диаметр или длина окружности, длина, толщина, высота, координаты вершин фланцев</strong>
-          </div>
-          <div class="stat">
-            <span>Повторное использование</span>
-            <strong>Свой пресет в папке проекта</strong>
+        <p class="eyebrow">Модель оборудования по полевым замерам</p>
+        <h1>Плагин собирает модель оборудования в SolidWorks</h1>
+        <ol class="chain" aria-label="Цепочка работы">
+          <li>Замер</li>
+          <li class="is-model">Модель</li>
+          <li>Чехол</li>
+          <li>Раскрой</li>
+        </ol>
+        <p class="lead">Плагин решает шаг модели: по видео и таблице Флагмана собирает оборудование из примитивов. Чехол и раскрой остаются следующими шагами.</p>
+        <div class="hero-compare">
+          <p class="hero-compare-kicker">Гиб с фланцами</p>
+          <div class="hero-compare-grid">
+            <div>
+              <span>Вручную в SolidWorks</span>
+              <strong>около 70 команд и около 20 размеров</strong>
+            </div>
+            <div>
+              <span>В плагине</span>
+              <strong>размеры вводятся один раз</strong>
+            </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="section" id="compare">
+      <div class="wrap">
+        <p class="kicker">Сравнение</p>
+        <h2>Чем сложнее узел, тем больше ручной работы снимается</h2>
+        <p class="section-lead">Считаются команды SolidWorks и размеры, которые проектировщик ставит в эскизах.</p>
+        <div class="compare-table" role="table" aria-label="Сравнение ручной сборки и плагина">
+          <div class="compare-head" role="row">
+            <span role="columnheader">Узел</span>
+            <span role="columnheader">Вручную</span>
+            <span role="columnheader">В плагине</span>
+          </div>
+          <div class="compare-row" role="row">
+            <strong role="cell">Цилиндр</strong>
+            <span role="cell">около 8 команд, 2 размера</span>
+            <span role="cell">окружность или диаметр и длина</span>
+          </div>
+          <div class="compare-row" role="row">
+            <strong role="cell">Фланец со шпильками</strong>
+            <span role="cell">около 17 команд, 7 размеров</span>
+            <span role="cell">те же 7 размеров один раз на форме</span>
+          </div>
+          <div class="compare-row" role="row">
+            <strong role="cell">Гиб с фланцами</strong>
+            <span role="cell">около 70 команд, около 20 размеров</span>
+            <span role="cell">размеры один раз, эскизы и стыковка строятся сами</span>
+          </div>
+        </div>
+        <p class="note">Эскизы, выдавливания и массивы выполняет плагин. Проектировщик вводит размеры узла.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="example">
+      <div class="wrap">
+        <p class="kicker">Пример</p>
+        <h2>От полевого эскиза до модели в SolidWorks</h2>
+        <p class="section-lead">Кадры с разных узлов. Они показывают три состояния работы: замер, ввод в плагине, готовая модель.</p>
+        <div class="example-grid">
+          <figure class="shot">
+            <button type="button" data-full="img/survey-2385.jpg" aria-label="Открыть эскиз замера">
+              <img src="img/survey-2385.jpg" alt="Полевой эскиз замера ёмкости с патрубками и размерами" />
+            </button>
+            <figcaption>Замер. Полевой эскиз: обечайка, днища, патрубки и размеры.</figcaption>
+          </figure>
+          <figure class="shot">
+            <button type="button" data-full="img/bend-sketch.png" aria-label="Открыть эскиз гиба">
+              <img src="img/bend-sketch.png" alt="Эскиз гиба с фланцами: радиус, угол и координаты углов фланца" />
+            </button>
+            <figcaption>Плагин. Эскиз гиба с фланцами: радиус, угол и координаты X/Y.</figcaption>
+          </figure>
+          <figure class="shot">
+            <button type="button" data-full="img/drum-model.png" aria-label="Открыть модель тройника с барабаном">
+              <img src="img/drum-model.png" alt="Модель тройника с барабаном и фланцами со шпильками" />
+            </button>
+            <figcaption>Модель. Тройник с барабаном, патрубки и фланцы со шпильками.</figcaption>
+          </figure>
+        </div>
+        <figure class="shot shot-wide">
+          <button type="button" data-full="img/drum-plugin.png" aria-label="Открыть тройник с барабаном в плагине">
+            <img src="img/drum-plugin.png" alt="Тройник с барабаном в SolidWorks и эскиз плагина" />
+          </button>
+          <figcaption>Тот же тройник в SolidWorks и эскиз плагина с размерами.</figcaption>
+        </figure>
       </div>
     </section>
 
     <section class="section" id="input">
       <div class="wrap">
-        <p class="kicker">1 · Исходные данные</p>
-        <h2>Как меряет замерщик</h2>
-        <p class="section-lead">Плагин принимает тот способ обмера, который уже принят на площадке. Отдельный обмерный чертёж для модели не нужен.</p>
-        <div class="cards">
-          <article class="card">
-            <span class="num">1.1</span>
-            <h3>Цилиндр меряют рулеткой</h3>
-            <p>На обечайке, трубе и патрубке замерщик снимает длину окружности. В плагине можно ввести длину окружности или диаметр: одно значение сразу пересчитывается в другое.</p>
+        <p class="kicker">Замеры</p>
+        <h2>В модель входит тот обмер, который уже снимают на площадке</h2>
+        <p class="section-lead">Вводятся диаметр или длина окружности, длина, толщина, высота и координаты вершин фланцев. Длина окружности сразу пересчитывается в диаметр.</p>
+        <div class="measure-list">
+          <article>
+            <h3>Окружность или диаметр</h3>
+            <p>На обечайке, трубе и патрубке замерщик снимает длину окружности. Одно значение сразу пересчитывается в другое.</p>
           </article>
-          <article class="card">
-            <span class="num">1.2</span>
-            <h3>Эллипс — от шва до вершины</h3>
-            <p>Эллиптическое днище задаётся размером от сварного шва до вершины эллипса. Этот размер становится высотой днища в модели.</p>
+          <article>
+            <h3>Эллипс от шва до вершины</h3>
+            <p>Высота эллиптического днища берётся из размера от сварного шва до вершины.</p>
           </article>
-          <article class="card">
-            <span class="num">1.3</span>
-            <h3>Наклон фланца по координатам X/Y</h3>
-            <p>Угол фланца не задают транспортиром. Его считают по расстояниям от уже известных базовых углов: замерщик снимает смещения X и Y.</p>
+          <article>
+            <h3>Наклон фланца по X/Y</h3>
+            <p>Угол фланца считается по смещениям от известных базовых углов.</p>
           </article>
-          <article class="card">
-            <span class="num">1.4</span>
+          <article>
             <h3>Гиб без точного радиуса</h3>
-            <p>Замерщик не сообщает радиус гиба. Плагин строит гиб приближённым методом: угол, прямые участки и положение фланца подбираются по доступным замерам.</p>
+            <p>Замерщик радиус не сообщает. Угол, прямые участки и положение фланца подбираются по доступным замерам.</p>
           </article>
         </div>
-        <figure class="shot">
-          <button type="button" data-full="img/survey-2385.jpg" aria-label="Открыть эскиз замера">
-            <img src="img/survey-2385.jpg" alt="Полевой эскиз замера ёмкости с патрубками и размерами" />
-          </button>
-          <figcaption>Полевой эскиз замера: обечайка, днища, патрубки и размеры, с которых начинается модель.</figcaption>
-        </figure>
       </div>
     </section>
 
-    <section class="section section-alt" id="done">
+    <section class="section section-alt" id="nodes">
       <div class="wrap">
-        <p class="kicker">2 · Что сделано</p>
-        <h2>Параметрическая сборка внутри SolidWorks</h2>
-        <p class="section-lead">Проектировщик выбирает узел, правит размеры на форме или прямо на эскизе и перестраивает модель. Ручная отрисовка каждой трубы, фланца и гиба больше не нужна.</p>
-        <div class="cards">
-          <article class="card">
-            <span class="num">2.1</span>
-            <h3>Примитивы с диаметром или окружностью</h3>
-            <p>Цилиндр, конус, днища, фланцы и патрубки принимают длину окружности с рулетки. Проектировщик не переводит обмер в диаметр вручную.</p>
+        <p class="kicker">Узлы</p>
+        <h2>Типовой узел собирается пресетом</h2>
+        <p class="section-lead">Пресет открывает согласованный набор размеров. Проектировщик меняет замеры, связи между диаметром, фланцем и положением сохраняются.</p>
+        <div class="preset-grid">
+          <article class="preset">
+            <h3>Ёмкость</h3>
+            <p>Обечайка и днища двух торцов. Днища задаются независимо.</p>
           </article>
-          <article class="card">
-            <span class="num">2.2</span>
-            <h3>Патрубок на цилиндре, плоскости и куполе</h3>
-            <p>Патрубок садится на обечайку, на плоскую грань и на днище. Положение задаётся от базы и по углу, длина — от поверхности.</p>
+          <article class="preset">
+            <h3>Тройник на трубе</h3>
+            <p>Труба, врезка и фланцы торцов.</p>
           </article>
-          <article class="card">
-            <span class="num">2.3</span>
-            <h3>Гиб с любым углом</h3>
-            <p>Гиб строится с прямыми участками и без них, с фланцами и без фланцев. Радиус можно менять, даже если замер его не дал.</p>
+          <article class="preset">
+            <h3>Тройник с барабаном</h3>
+            <p>Ось барабана смещена относительно оси трубы.</p>
           </article>
-          <article class="card">
-            <span class="num">2.4</span>
-            <h3>Захват плоскости построения</h3>
-            <p>Для узла указывается грань или плоскость SolidWorks. Следующий примитив садится на выбранную опору, а не в случайную точку детали.</p>
+          <article class="preset">
+            <h3>Гиб</h3>
+            <p>Дуга с заданным углом. Прямые участки включаются отдельно.</p>
           </article>
-          <article class="card">
-            <span class="num">2.5</span>
-            <h3>Дерево построения в плагине</h3>
-            <p>Каждый построенный узел виден в дереве плагина. Выбор узла выделяет его элементы в SolidWorks и открывает его размеры.</p>
+          <article class="preset">
+            <h3>Гиб с фланцами</h3>
+            <p>Гиб, прямые участки и фланцы со шпильками.</p>
           </article>
-          <article class="card">
-            <span class="num">2.6</span>
-            <h3>Модель можно править после закрытия SolidWorks</h3>
-            <p>Рядом с деталью сохраняется файл плагина. После повторного открытия дерево и параметры возвращаются, модель можно перестроить.</p>
-          </article>
-          <article class="card">
-            <span class="num">2.7</span>
-            <h3>Эскиз с размерами</h3>
-            <p>У узла есть эскиз. Размер можно ввести на линии эскиза. У гиба, тройника и патрубка виды разнесены по вкладкам.</p>
-          </article>
-          <article class="card">
-            <span class="num">2.8</span>
-            <h3>Перестроение узла и всей модели</h3>
-            <p>Один элемент или вся сборка перестраиваются из плагина. После правки размера модель в SolidWorks обновляется без повторной ручной сборки.</p>
+          <article class="preset">
+            <h3>Фланец со шпильками</h3>
+            <p>Диск, толщина, окружность шпилек, число шпилек и вылеты.</p>
           </article>
         </div>
 
-        <div class="shots">
-          <figure class="shot">
-            <button type="button" data-full="img/bend-sketch.png" aria-label="Открыть эскиз гиба">
-              <img src="img/bend-sketch.png" alt="Эскиз гиба с фланцами: радиус, угол и координаты углов фланца" />
-            </button>
-            <figcaption>Эскиз гиба: радиус, угол фланца и координаты X/Y вводятся на форме и видны на эскизе.</figcaption>
-          </figure>
-          <figure class="shot">
-            <button type="button" data-full="img/drum-plugin.png" aria-label="Открыть тройник с барабаном">
-              <img src="img/drum-plugin.png" alt="Тройник с барабаном в SolidWorks и эскиз плагина" />
-            </button>
-            <figcaption>Тройник с барабаном: модель в SolidWorks и эскиз плагина с размерами.</figcaption>
-          </figure>
+        <div class="own">
+          <div>
+            <h3 class="subhead">Свой узел можно взять в другой проект</h3>
+            <ol class="steps">
+              <li>Соберите узел в плагине.</li>
+              <li>Сохраните модель. Рядом появится файл <strong>.covercad.json</strong> с деревом и параметрами.</li>
+              <li>Положите папку с моделью и этим файлом в библиотеку пресетов.</li>
+              <li>В другом проекте откройте модель, скопируйте узел и перестройте под новые замеры.</li>
+            </ol>
+          </div>
+          <aside class="callout">
+            <h3>Что остаётся проектировщику</h3>
+            <p>Проверить модель по замеру, смоделировать чехол и сделать раскрой. Плагин закрывает сборку модели оборудования.</p>
+          </aside>
         </div>
 
         <details class="catalog">
@@ -159,70 +205,10 @@
         </details>
       </div>
     </section>
-
-    <section class="section" id="presets">
-      <div class="wrap">
-        <p class="kicker">3 · Готовые пресеты</p>
-        <h2>Типовые узлы собираются сразу</h2>
-        <p class="section-lead">Пресет открывает уже согласованный набор размеров. Проектировщик меняет замеры, а связи между диаметром, фланцем и положением сохраняются.</p>
-        <div class="preset-grid">
-          <article class="preset">
-            <h3>Ёмкость</h3>
-            <p>Обечайка и днища двух торцов: плоское, сферическое, эллиптическое, торосферическое. Днища задаются независимо.</p>
-          </article>
-          <article class="preset">
-            <h3>Тройник на трубе</h3>
-            <p>Труба, врезка и фланцы торцов. Диаметр трубы и патрубка можно ввести окружностью.</p>
-          </article>
-          <article class="preset">
-            <h3>Тройник с барабаном</h3>
-            <p>Ось барабана смещена относительно оси трубы. Патрубки и фланцы собираются вместе с барабаном.</p>
-          </article>
-          <article class="preset">
-            <h3>Гиб</h3>
-            <p>Дуга с заданным углом. Прямые участки на входе и выходе включаются отдельно.</p>
-          </article>
-          <article class="preset">
-            <h3>Гиб с фланцами</h3>
-            <p>Гиб, прямые участки и фланцы со шпильками. Наклон выходного фланца задаётся координатами углов.</p>
-          </article>
-          <article class="preset">
-            <h3>Фланец со шпильками</h3>
-            <p>Диск, толщина, окружность шпилек, число шпилек и вылеты. Длина шпильки считается из этих размеров.</p>
-          </article>
-        </div>
-        <figure class="shot">
-          <button type="button" data-full="img/drum-model.png" aria-label="Открыть модель тройника с барабаном">
-            <img src="img/drum-model.png" alt="Модель тройника с барабаном и фланцами со шпильками" />
-          </button>
-          <figcaption>Тройник с барабаном: труба, смещённый барабан, патрубки и фланцы со шпильками.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="section section-alt" id="own">
-      <div class="wrap">
-        <p class="kicker">4 · Свои пресеты</p>
-        <h2>Свою сборку можно сохранить и взять в другой проект</h2>
-        <p class="section-lead">Готовый узел не остаётся разовой моделью. Его сохраняют папкой и используют как заготовку на следующем объекте.</p>
-        <div class="own">
-          <ol class="steps">
-            <li>Соберите узел в плагине: ёмкость, тройник, гиб, фланец или свою связку примитивов.</li>
-            <li>Сохраните модель. Рядом с деталью появится файл <strong>.covercad.json</strong> с деревом и параметрами.</li>
-            <li>Положите папку с моделью и этим файлом в библиотеку пресетов.</li>
-            <li>В другом проекте откройте эту модель. Дерево восстановится, узел можно скопировать и перестроить под новые замеры.</li>
-          </ol>
-          <aside class="callout">
-            <h3>Заготовка вместо повторной сборки</h3>
-            <p>Заводские пресеты закрывают типовые узлы. Свой пресет сохраняет уже проверенную сборку: те же фланцы, смещения и состав, новые размеры следующего объекта.</p>
-          </aside>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap">CoverCAD · параметризация оборудования в SolidWorks по замерам Флагмана</div>
+    <div class="wrap">CoverCAD · модель оборудования в SolidWorks по замерам Флагмана</div>
   </footer>
 
   <div class="lightbox" id="lightbox" hidden>
